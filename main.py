@@ -14,7 +14,15 @@ LINE = (
 )
 
 
+def check_line(line):
+    # Guards: one sentence, single line, plausible length.
+    assert "\n" not in line
+    assert line.endswith(".")
+    assert 1 <= len(line) <= 250
+
+
 def main():
+    check_line(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
